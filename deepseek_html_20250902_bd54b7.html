@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuis Kimia - Materi Koloid</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0; 
+      padding: 0;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      min-height: 100vh; 
+      flex-direction: column;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 95%; 
+      max-width: 720px;
+      margin: 20px;
+    }
+    h1 {
+      text-align: center; 
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input {
+      width: 100%; 
+      padding: 0.8rem;
+      margin: 0.4rem 0; 
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+    .btn {
+      background: #3498db; 
+      color: #fff; 
+      border: none;
+      padding: 0.9rem 1.5rem; 
+      margin-top: 1rem;
+      border-radius: 8px; 
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+      font-weight: bold;
+      display: block;
+      width: 100%;
+    }
+    .btn:hover { 
+      background: #2980b9; 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .question { 
+      margin: 1.8rem 0; 
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    .options { 
+      margin: 1.5rem 0;
+    }
+    .options label { 
+      display: block; 
+      margin: 0.8rem 0; 
+      padding: 0.8rem;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .options label:hover {
+      background-color: #f8f9fa;
+      border-color: #ddd;
+    }
+    .options input[type="radio"] {
+      margin-right: 10px;
+      width: auto;
+    }
+    .result { 
+      text-align: center; 
+      padding: 1.5rem;
+    }
+    .score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 1rem 0;
+    }
+    .message {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: #f8f9fa;
+    }
+    .progress {
+      height: 8px;
+      background-color: #ecf0f1;
+      border-radius: 4px;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background-color: #3498db;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .question-number {
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- Halaman Input Awal -->
+    <h1>Kuis Kimia - Materi Koloid</h1>
+    <p>Masukkan identitas Anda:</p>
+    
+    <div class="input-group">
+      <label for="nama">Nama:</label>
+      <input type="text" id="nama" placeholder="Masukkan nama Anda">
+    </div>
+    
+    <div class="input-group">
+      <label for="kelas">Kelas:</label>
+      <input type="text" id="kelas" placeholder="Masukkan kelas Anda">
+    </div>
+    
+    <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { q:"Sistem koloid adalah...", opts:["Campuran homogen","Campuran heterogen dengan partikel 1–100 nm","Larutan jenuh","Suspensi kasar","Padatan murni"], ans:1 },
+      { q:"Contoh koloid fase cair dalam gas adalah...", opts:["Kabut","Buih sabun","Aerosol","Asap","Emulsi"], ans:0 },
+      { q:"Efek Tyndall adalah...", opts:["Hamburan cahaya oleh partikel koloid","Pengendapan partikel","Pemanasan larutan","Perubahan warna larutan","Difusi molekul"], ans:0 },
+      { q:"Contoh koloid fase padat dalam cair adalah...", opts:["Susu","Santan","Gelatin","Sol emas","Kabut"], ans:2 },
+      { q:"Gerakan zig-zag partikel koloid disebut...", opts:["Difusi","Gerak Brown","Osmosis","Elektroforesis","Dialisis"], ans:1 },
+      { q:"Contoh sol padat adalah...", opts:["Paduan logam","Susu","Kabut","Santan","Jeli"], ans:0 },
+      { q:"Koloid yang fase terdispersinya cair dan medium pendispersinya cair disebut...", opts:["Sol","Emulsi","Buih","Aerosol","Gel"], ans:1 },
+      { q:"Metode peptisasi digunakan untuk...", opts:["Membentuk sol dari endapan","Menghilangkan ion pengganggu","Menjernihkan air","Membuat emulsi","Membuat buih"], ans:0 },
+      { q:"Contoh koloid liofil adalah...", opts:["Sol emas","Susu","Gelatin","Kabut","Asap"], ans:2 },
+      { q:"Koloid liofob artinya...", opts:["Mudah bergabung dengan medium","Tidak suka medium","Bersifat hidrofilik","Stabil tinggi","Mudah larut"], ans:1 },
+      { q:"Proses pemisahan ion dari koloid dengan membran disebut...", opts:["Osmosis","Dialisis","Difusi","Koagulasi","Peptisasi"], ans:1 },
+      { q:"Susu merupakan contoh...", opts:["Sol padat","Emulsi","Buih","Aerosol","Gel"], ans:1 },
+      { q:"Contoh aerosol padat adalah...", opts:["Asap","Kabut","Buih","Awan","Santan"], ans:0 },
+      { q:"Emulsi adalah koloid dengan fase...", opts:["Padat dalam padat","Gas dalam gas","Cair dalam cair","Cair dalam gas","Gas dalam cair"], ans:2 },
+      { q:"Faktor yang mempengaruhi kestabilan koloid adalah...", opts:["Suhu","Muatan partikel","Tekanan","Volume larutan","Warna"], ans:1 },
+      { q:"Sistem koloid dapat diperoleh dengan cara...", opts:["Kondensasi & Dispersi","Evaporasi","Filtrasi biasa","Kristalisasi","Sublimasi"], ans:0 },
+      { q:"Koloid pelindung berfungsi untuk...", opts:["Mengendapkan koloid","Membentuk kristal","Menstabilkan koloid liofob","Menghilangkan warna","Menghancurkan partikel"], ans:2 },
+      { q:"Buih sabun merupakan contoh...", opts:["Gas dalam gas","Gas dalam cair","Cair dalam gas","Padat dalam gas","Padat dalam cair"], ans:1 },
+      { q:"Koagulasi koloid dapat dipercepat dengan...", opts:["Menambah air","Menambah elektrolit","Pendinginan","Panas tinggi","Pencampuran"], ans:1 },
+      { q:"Proses penjernihan air dengan tawas bekerja berdasarkan...", opts:["Difusi","Koagulasi","Peptisasi","Efek Tyndall","Dialisis"], ans:1 }
+    ];
+
+    let namaSiswa="", kelasSiswa="", current=0, score=0;
+
+    function startQuiz(){
+      namaSiswa=document.getElementById("nama").value.trim();
+      kelasSiswa=document.getElementById("kelas").value.trim();
+      if(!namaSiswa||!kelasSiswa){
+        alert("Nama dan Kelas harus diisi!");
+        return;
+      }
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const app=document.getElementById("app");
+      if(current<QUESTIONS.length){
+        const q=QUESTIONS[current];
+        const progress = ((current) / QUESTIONS.length) * 100;
+        
+        app.innerHTML=`
+          <div class="progress">
+            <div class="progress-bar" style="width: ${progress}%"></div>
+          </div>
+          <div class="question-number">Soal ${current+1} dari ${QUESTIONS.length}</div>
+          <div class="question"><strong>${q.q}</strong></div>
+          <div class="options">
+            ${q.opts.map((o,i)=>`
+              <label><input type="radio" name="opt" value="${i}"> ${String.fromCharCode(65+i)}. ${o}</label>
+            `).join("")}
+          </div>
+          <button class="btn" onclick="submitAnswer()">Jawab dan Lanjutkan</button>
+        `;
+      } else {
+        showResult();
+      }
+    }
+
+    function submitAnswer(){
+      const selected=document.querySelector('input[name="opt"]:checked');
+      if(!selected){
+        alert("Pilih salah satu jawaban!");
+        return;
+      }
+      if(parseInt(selected.value)===QUESTIONS[current].ans){
+        score+=5;
+      }
+      current++;
+      renderQuestion();
+    }
+
+    function showResult(){
+      const app=document.getElementById("app");
+      let message = "";
+      if(score === 100) {
+        message = "🎉 Sempurna! Semua jawaban benar. Anda menguasai materi koloid dengan sangat baik!";
+      } else if(score >= 70) {
+        message = "👍 Bagus! Hanya sedikit kesalahan. Tingkatkan lagi pemahaman Anda tentang koloid.";
+      } else {
+        message = "💪 Tetap semangat belajar! Pelajari lagi materi koloid dan coba lagi.";
+      }
+      
+      app.innerHTML=`
+        <div class="result">
+          <h2>Kuis Selesai!</h2>
+          <p><strong>Nama:</strong> ${namaSiswa}</p>
+          <p><strong>Kelas:</strong> ${kelasSiswa}</p>
+          <div class="score">${score} / 100</div>
+          <div class="message">${message}</div>
+          <button class="btn" onclick="location.reload()">🔄 Ulangi Kuis</button>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
